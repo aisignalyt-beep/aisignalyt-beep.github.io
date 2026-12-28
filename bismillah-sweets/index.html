@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ur"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bismillah Sweets &amp; Bakers — Mithai, Cakes &amp; Bakery — Sargodha</title>
+<meta name="description" content="Bismillah Sweets &amp; Bakers, Sargodha. Menu / products dekhein aur WhatsApp par order karein: 0305 6667781">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;background:#fffaf0;color:#2e1608}
+.top{background:#2e1608;color:#fff;text-align:center;padding:8px 12px;font-size:13px;letter-spacing:.4px}
+.bismillah{text-align:center;padding:26px 16px 6px;font-size:30px;color:#7c2d12;line-height:1.5}
+.bismillah small{display:block;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#8a7a63;font-family:Arial,sans-serif;margin-top:4px}
+header{text-align:center;padding:18px 16px 8px}
+h1{font-size:clamp(30px,7vw,52px);color:#7c2d12;line-height:1.15}
+.tag{font-family:Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;font-size:13px;color:#eab308;margin-top:8px;font-weight:bold}
+.hero{max-width:760px;margin:16px auto;padding:0 20px;text-align:center;font-size:19px;line-height:1.6}
+.clockwrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin:18px auto}
+.clock{width:130px;height:130px;border-radius:50%;background:#fff;border:6px solid #7c2d12;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:4px}
+#hh{width:6px;height:34px;background:#2e1608;margin-left:-3px}
+#mh{width:4px;height:48px;background:#7c2d12;margin-left:-2px}
+#sh{width:2px;height:54px;background:#eab308;margin-left:-1px}
+.dot{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;background:#eab308;border-radius:50%}
+.num{position:absolute;font-family:Arial,sans-serif;font-size:12px;font-weight:bold;color:#7c2d12;transform:translate(-50%,-50%)}
+#digital{font-family:Arial,sans-serif;font-weight:bold;color:#7c2d12;font-size:16px}
+#dateline{font-family:Arial,sans-serif;font-size:13px;color:#777}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:10px 16px 26px}
+.btn{display:inline-block;background:#25d366;color:#fff;font-family:Arial,sans-serif;font-weight:bold;text-decoration:none;padding:14px 26px;border-radius:40px;font-size:16px;box-shadow:0 6px 18px rgba(37,211,102,.4)}
+.btn.call{background:#7c2d12;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+section{max-width:1000px;margin:0 auto;padding:26px 18px}
+h2{text-align:center;font-size:30px;color:#7c2d12;margin-bottom:8px}
+.sub{text-align:center;font-family:Arial,sans-serif;color:#777;font-size:14px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,.08);border-top:4px solid #eab308;display:flex;flex-direction:column}
+.card h3{font-size:20px;color:#2e1608;margin-bottom:6px}
+.card p{font-family:Arial,sans-serif;font-size:14px;color:#666;line-height:1.55;flex:1}
+.price{font-family:Arial,sans-serif;font-size:13px;color:#7c2d12;font-weight:bold;margin:12px 0}
+.buy{display:block;text-align:center;background:#25d366;color:#fff;font-family:Arial,sans-serif;font-weight:bold;text-decoration:none;padding:11px;border-radius:10px}
+.about{background:#fff;border-radius:16px;padding:26px;box-shadow:0 4px 16px rgba(0,0,0,.08);font-size:17px;line-height:1.75;text-align:center}
+.services{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.chip{background:#7c2d12;color:#fff;font-family:Arial,sans-serif;font-size:14px;padding:10px 18px;border-radius:30px}
+footer{background:#2e1608;color:#eee;text-align:center;padding:30px 18px;font-family:Arial,sans-serif;font-size:14px;line-height:1.9}
+footer a{color:#eab308;text-decoration:none;font-weight:bold}
+.demo{background:#fff3cd;color:#664d03;text-align:center;font-family:Arial,sans-serif;font-size:13px;padding:10px 14px}
+.sticky{position:fixed;bottom:0;left:0;right:0;background:#2e1608;display:flex;z-index:9}
+.sticky a{flex:1;text-align:center;color:#fff;font-family:Arial,sans-serif;font-weight:bold;text-decoration:none;padding:15px 6px;font-size:15px}
+.sticky a.wa{background:#25d366}
+body{padding-bottom:54px}
+</style></head><body>
+<div class="demo">Unofficial Concept Demo — Not affiliated with this business. Sample listing hai, asal menu aur prices owner confirm karega.</div>
+<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<small>Bismillah-ir-Rahman-ir-Rahim</small></div>
+<header><h1>Bismillah Sweets &amp; Bakers</h1><div class="tag">Mithai, Cakes &amp; Bakery — Sargodha</div></header>
+<p class="hero">Mithai, cake aur bakery — sab kuch ek jagah, order WhatsApp par.</p>
+<div class="clockwrap"><div class="clock" id="clock"><div class="hand" id="hh"></div><div class="hand" id="mh"></div><div class="hand" id="sh"></div><div class="dot"></div></div>
+<div id="digital"></div><div id="dateline"></div></div>
+<div class="cta"><a class="btn" href="https://wa.me/923056667781?text=Assalamualaikum%2C%20mujhe%20order%20/%20maloomat%20chahiye.">WhatsApp par Order Karein</a>
+<a class="btn call" href="tel:+923056667781">Call: 0305 6667781</a></div>
+<section><h2>Menu / Products</h2><p class="sub">Har item ke neeche Order button hai — tap karein, WhatsApp khul jayega.</p>
+<div class="grid"><div class="card"><h3>Gulab Jamun</h3><p>Garam, naram aur taaza — per kg order</p><div class="price">Price WhatsApp par confirm karein</div><a class="buy" href="https://wa.me/923056667781?text=Assalamualaikum%2C%20mujhe%20Gulab%20Jamun%20order%20karna%20hai.%20Price%20aur%20details%20bata%20dein.">Order on WhatsApp</a></div><div class="card"><h3>Barfi</h3><p>Khoa barfi, pista topping ke saath</p><div class="price">Price WhatsApp par confirm karein</div><a class="buy" href="https://wa.me/923056667781?text=Assalamualaikum%2C%20mujhe%20Barfi%20order%20karna%20hai.%20Price%20aur%20details%20bata%20dein.">Order on WhatsApp</a></div><div class="card"><h3>Jalebi</h3><p>Crispy garam jalebi, subah shaam taaza</p><div class="price">Price WhatsApp par confirm karein</div><a class="buy" href="https://wa.me/923056667781?text=Assalamualaikum%2C%20mujhe%20Jalebi%20order%20karna%20hai.%20Price%20aur%20details%20bata%20dein.">Order on WhatsApp</a></div><div class="card"><h3>Motichoor Ladoo</h3><p>Daanay daar motichoor ladoo</p><div class="price">Price WhatsApp par confirm karein</div><a class="buy" href="https://wa.me/923056667781?text=Assalamualaikum%2C%20mujhe%20Motichoor%20Ladoo%20order%20karna%20hai.%20Price%20aur%20details%20bata%20dein.">Order on WhatsApp</a></div><div class="card"><h3>Mix Mithai Box</h3><p>Har qisam ki mithai ek box mein — gift ke liye best</p><div class="price">Price WhatsApp par confirm karein</div><a class="buy" href="https://wa.me/923056667781?text=Assalamualaikum%2C%20mujhe%20Mix%20Mithai%20Box%20order%20karna%20hai.%20Price%20aur%20details%20bata%20dein.">Order on WhatsApp</a></div><div class="card"><h3>Custom Birthday Cake</h3><p>Apni pasand ka design aur flavour — order pehle dein</p><div class="price">Price WhatsApp par confirm karein</div><a class="buy" href="https://wa.me/923056667781?text=Assalamualaikum%2C%20mujhe%20Custom%20Birthday%20Cake%20order%20karna%20hai.%20Price%20aur%20details%20bata%20dein.">Order on WhatsApp</a></div><div class="card"><h3>Chocolate Cake</h3><p>Rich chocolate layers, fresh cream ke saath</p><div class="price">Price WhatsApp par confirm karein</div><a class="buy" href="https://wa.me/923056667781?text=Assalamualaikum%2C%20mujhe%20Chocolate%20Cake%20order%20karna%20hai.%20Price%20aur%20details%20bata%20dein.">Order on WhatsApp</a></div><div class="card"><h3>Cream Pastry</h3><p>Roz taaza cream pastries</p><div class="price">Price WhatsApp par confirm karein</div><a class="buy" href="https://wa.me/923056667781?text=Assalamualaikum%2C%20mujhe%20Cream%20Pastry%20order%20karna%20hai.%20Price%20aur%20details%20bata%20dein.">Order on WhatsApp</a></div><div class="card"><h3>Fresh Biscuits</h3><p>Bakery ke taaza biscuits, chai ke saath</p><div class="price">Price WhatsApp par confirm karein</div><a class="buy" href="https://wa.me/923056667781?text=Assalamualaikum%2C%20mujhe%20Fresh%20Biscuits%20order%20karna%20hai.%20Price%20aur%20details%20bata%20dein.">Order on WhatsApp</a></div><div class="card"><h3>Namkeen</h3><p>Crispy namkeen aur mixture</p><div class="price">Price WhatsApp par confirm karein</div><a class="buy" href="https://wa.me/923056667781?text=Assalamualaikum%2C%20mujhe%20Namkeen%20order%20karna%20hai.%20Price%20aur%20details%20bata%20dein.">Order on WhatsApp</a></div></div></section>
+<section><h2>Hamari Services</h2><p class="sub">&nbsp;</p><div class="services"><span class="chip">Custom Cake Order</span><span class="chip">Shaadi / Event Mithai Order</span><span class="chip">Gift Boxes</span><span class="chip">Home Delivery (area confirm karein)</span></div></section>
+<section><h2>Bismillah Sweets ke baare mein</h2><p class="sub">&nbsp;</p><div class="about">Bismillah Sweets &amp; Bakers Sargodha ka bharosay wala naam hai. Ab customer ghar baithe mithai aur cake ki list dekh kar seedha WhatsApp par order kar sakta hai — dukaan par aa kar intezaar khatam.</div></section>
+<footer><strong>Bismillah Sweets &amp; Bakers</strong><br>Sargodha<br>WhatsApp / Call: <a href="https://wa.me/923056667781">0305 6667781</a><br>
+Unofficial Concept Demo — Not affiliated with this business.</footer>
+<div class="sticky"><a href="tel:+923056667781">Call Karein</a><a class="wa" href="https://wa.me/923056667781?text=Assalamualaikum%2C%20mujhe%20order%20/%20maloomat%20chahiye.">WhatsApp Order</a></div>
+<script>
+var clock=document.getElementById('clock');
+for(var n=1;n<=12;n++){var a=n*Math.PI/6;var s=document.createElement('span');s.className='num';s.textContent=n;
+s.style.left=(50+40*Math.sin(a))+'%';s.style.top=(50-40*Math.cos(a))+'%';clock.appendChild(s);}
+function tick(){var now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Karachi'}));
+var s=now.getSeconds()+now.getMilliseconds()/1000,m=now.getMinutes()+s/60,h=(now.getHours()%12)+m/60;
+document.getElementById('sh').style.transform='rotate('+(s*6)+'deg)';
+document.getElementById('mh').style.transform='rotate('+(m*6)+'deg)';
+document.getElementById('hh').style.transform='rotate('+(h*30)+'deg)';
+var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var hh=now.getHours(),ampm=hh>=12?'PM':'AM';hh=hh%12||12;
+function pad(x){return (x<10?'0':'')+x;}
+document.getElementById('digital').textContent=hh+':'+pad(now.getMinutes())+':'+pad(now.getSeconds())+' '+ampm+' (Pakistan Time)';
+document.getElementById('dateline').textContent=days[now.getDay()]+', '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();}
+tick();setInterval(tick,250);
+</script></body></html>
