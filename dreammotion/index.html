@@ -3,7 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DreamMotion AI — Create beyond imagination</title>
+<title>DreamMotion AI — Free AI Video Generator (Text & Image to Video)</title>
+<meta name="description" content="DreamMotion AI turns text prompts and images into cinematic AI videos. Sign in with Google, get free credits, and keep your generation history.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aisignalyt-beep.github.io/dreammotion/">
+<meta property="og:type" content="website"><meta property="og:title" content="DreamMotion AI — Create beyond imagination">
+<meta property="og:description" content="Turn your ideas into cinematic AI video from a text prompt or an image.">
+<meta property="og:url" content="https://aisignalyt-beep.github.io/dreammotion/">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="DreamMotion AI">
+<meta name="twitter:description" content="Text-to-video and image-to-video creative studio.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DreamMotion AI","applicationCategory":"MultimediaApplication","operatingSystem":"Web","url":"https://aisignalyt-beep.github.io/dreammotion/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#080912;--panel:#111321;--panel2:#171a2b;--line:#272a40;--muted:#969bb5;--text:#f7f7ff;--purple:#8b5cf6;--blue:#4f8cff;--pink:#db5cff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#292052 0,transparent 34%),var(--bg);color:var(--text);font:15px Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
@@ -15,7 +26,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.nav{height:76px
 <header class="nav">
  <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M5 4.5 19 12 5 19.5z"/><path d="m4 2 2 2M19 3l-1 3M21 18l-3 1"/></svg></div>DreamMotion <span class="gradient">AI</span></div>
  <nav class="navlinks"><a href="#studio">AI Studio</a><a href="#features">Features</a><a href="#pricing">Pricing</a></nav>
- <div class="navright"><button class="btn" onclick="showModal('Sign in')">Log in</button><button class="btn primary" onclick="showModal('Create your account')">Get started</button></div>
+ <div class="navright"><span class="tiny" id="creditBadge"></span><button class="btn" id="authBtn" onclick="handleAuth()">Log in with Google</button><button class="btn primary" onclick="document.getElementById('studio').scrollIntoView({behavior:'smooth'})">Get started</button></div>
 </header>
 <section class="hero">
  <div class="eyebrow"><i class="dot"></i> The next generation of AI video</div>
@@ -35,8 +46,8 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.nav{height:76px
    <div><label class="label">Visual style</label><select class="field"><option>Cinematic</option><option>Photorealistic</option><option>Anime</option><option>3D Animation</option><option>Fantasy</option></select></div>
    <div><label class="label">Quality</label><select class="field"><option>HD · 720p</option><option>Full HD · 1080p</option></select></div>
   </div>
-  <button class="generate" onclick="showModal('AI engine connection required')">✦ &nbsp; Generate video</button>
-  <p class="note">Prototype preview · Video generation will be enabled after AI engine integration.</p>
+  <button class="generate" id="generateBtn" onclick="handleGenerate()">✦ &nbsp; Generate video</button>
+  <p class="note">Free credits: 10 on signup · 1 credit per queued generation. Generation engine connects after free-tier approval — prompts are saved to your history, never faked.</p>
  </section>
  <section class="panel">
   <div class="panelhead"><h2>Creative preview</h2><span class="tiny">EXAMPLE SCENE</span></div>
@@ -44,16 +55,58 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.nav{height:76px
   <p class="tiny" style="line-height:1.6;margin:14px 2px 0">A glimpse of the creative experience. This is a visual placeholder, not a generated AI video.</p>
  </section>
 </main>
+<section class="features" id="history"><h2>Your generations</h2><p id="historyNote">Sign in with Google to see your credits and generation history.</p><div class="featuregrid" id="historyGrid"></div></section>
 <section class="features" id="features"><h2>Everything you need to create</h2><p>Powerful creative tools, designed for your next big idea.</p><div class="featuregrid">
  <article class="feature"><div class="ficon">✧</div><h3>Text to Video</h3><p>Bring a written idea to life with expressive, cinematic AI video generation.</p></article>
  <article class="feature"><div class="ficon">▧</div><h3>Image to Video</h3><p>Animate a still image and turn your visual inspiration into motion.</p></article>
  <article class="feature"><div class="ficon">◈</div><h3>Creative control</h3><p>Choose aspect ratios, duration, visual styles and output quality.</p></article>
  </div></section>
-<footer class="footer"><span>© 2026 DreamMotion AI. All rights reserved.</span><span>Made for creators, everywhere.</span></footer>
+<footer class="footer"><span>© 2026 DreamMotion AI. All rights reserved.</span><span><a href="privacy.html" style="color:inherit">Privacy Policy</a> · <a href="terms.html" style="color:inherit">Terms</a> · Made for creators, everywhere.</span></footer>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><h3 id="modalTitle">Coming soon</h3><p id="modalText">This is a frontend prototype. Account, billing and AI generation services need to be connected before launch.</p><button class="btn primary" onclick="closeModal()">Got it</button></div></div>
 <script>
 function setMode(mode){const text=mode==='text';document.getElementById('textTab').classList.toggle('active',text);document.getElementById('imageTab').classList.toggle('active',!text);document.getElementById('prompt').style.display=text?'block':'none';document.getElementById('upload').style.display=text?'none':'block';document.getElementById('promptLabel').style.display=text?'block':'none'}
 function showModal(title){document.getElementById('modalTitle').textContent=title;document.getElementById('modal').classList.add('show')}
+
+const cfg=window.DREAMMOTION_CONFIG||{};
+let sb=null,currentUser=null;
+if(cfg.supabaseUrl&&cfg.supabaseAnonKey&&window.supabase){sb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);}
+async function handleAuth(){
+ if(!sb){showModal('Login setup pending');document.getElementById('modalText').textContent='Google Login code is ready. The owner must add the Supabase project URL and anon (publishable) key in config.js and enable Google provider in Supabase. No password is ever asked here.';return;}
+ if(currentUser){await sb.auth.signOut();currentUser=null;renderAuth();return;}
+ const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.href.split('#')[0]}});
+ if(error)alert(error.message);
+}
+function renderAuth(){
+ const b=document.getElementById('authBtn');
+ b.textContent=currentUser?('Sign out ('+(currentUser.email||'account')+')'):'Log in with Google';
+ if(!currentUser){document.getElementById('creditBadge').textContent='';}
+}
+async function loadProfileAndHistory(){
+ if(!sb||!currentUser)return;
+ const {data:prof}=await sb.from('profiles').select('credits,display_name').eq('id',currentUser.id).single();
+ if(prof)document.getElementById('creditBadge').textContent='Credits: '+prof.credits;
+ const {data:rows}=await sb.from('generations').select('prompt,mode,status,created_at,video_url').order('created_at',{ascending:false}).limit(12);
+ const grid=document.getElementById('historyGrid');grid.innerHTML='';
+ document.getElementById('historyNote').textContent=rows&&rows.length?'Your latest generations:':'No generations yet — write a prompt above.';
+ (rows||[]).forEach(r=>{const d=document.createElement('article');d.className='feature';
+  d.innerHTML='<h3></h3><p></p>';d.querySelector('h3').textContent=r.status+' · '+r.mode;
+  d.querySelector('p').textContent=(r.prompt||'').slice(0,160)+' — '+new Date(r.created_at).toLocaleString();
+  if(r.video_url){const a=document.createElement('a');a.href=r.video_url;a.textContent='Download video';a.style.color='#bca5ff';d.appendChild(a);}
+  grid.appendChild(d);});
+}
+async function handleGenerate(){
+ const prompt=document.getElementById('prompt').value.trim();
+ const mode=document.getElementById('textTab').classList.contains('active')?'text':'image';
+ if(mode==='text'&&!prompt){alert('Please describe your video first.');return;}
+ if(!sb){showModal('Almost ready');document.getElementById('modalText').textContent='Login and credits code is ready; Supabase keys and the free video engine still need owner connection. Your prompt was not sent anywhere and no fake video was created.';return;}
+ if(!currentUser){handleAuth();return;}
+ const {error}=await sb.rpc('queue_generation',{p_prompt:prompt||'Image to video',p_mode:mode});
+ if(error){alert(error.message);return;}
+ showModal('Queued');document.getElementById('modalText').textContent='Saved to your history and 1 credit reserved. The video will appear here when the free generation engine processes the queue.';
+ loadProfileAndHistory();
+}
+(async()=>{if(sb){const {data}=await sb.auth.getSession();currentUser=data.session?data.session.user:null;renderAuth();loadProfileAndHistory();
+ sb.auth.onAuthStateChange((_e,session)=>{currentUser=session?session.user:null;renderAuth();loadProfileAndHistory();});}})();
 function closeModal(){document.getElementById('modal').classList.remove('show')}
 </script>
 </body></html>
