@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aisignalyt-beep.github.io/trendwire-daily/sitemap.xml
